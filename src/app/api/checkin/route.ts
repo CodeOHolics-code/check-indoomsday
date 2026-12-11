@@ -52,6 +52,13 @@ export async function POST(req: NextRequest) {
       .eq("email", parsed.data.email.toLowerCase())
       .maybeSingle();
     participantId = data?.id ?? null;
+  } else if (parsed.data.name) {
+    const { data } = await supabase
+      .from("participants")
+      .select("id")
+      .ilike("name", parsed.data.name)
+      .maybeSingle();
+    participantId = data?.id ?? null;
   }
 
   if (!participantId) {

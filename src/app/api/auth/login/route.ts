@@ -49,6 +49,7 @@ export async function POST(req: NextRequest) {
     .from("participants")
     .select("id, email, status")
     .eq("email", normalizedEmail)
+    .eq("is_team_leader", true)
     .maybeSingle();
 
   if (error || !participant) return NextResponse.json({ ok: false, error: NOT_FOUND_ERROR }, { status: 404 });

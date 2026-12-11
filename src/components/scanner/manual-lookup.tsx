@@ -8,17 +8,18 @@ export function ManualLookup({
   onLookup,
   disabled,
 }: {
-  onLookup: (email: string) => void;
+  onLookup: (lookup: { email?: string; name?: string }) => void;
   disabled?: boolean;
 }) {
-  const [email, setEmail] = useState("");
+  const [mode, setMode] = useState<"email" | "name">("email");
+  const [value, setValue] = useState("");
   const [open, setOpen] = useState(false);
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (!email.trim()) return;
-    onLookup(email.trim());
-    setEmail("");
+    if (!value.trim()) return;
+    onLookup(mode === "email" ? { email: value.trim() } : { name: value.trim() });
+    setValue("");
   }
 
   if (!open) {
@@ -30,12 +31,22 @@ export function ManualLookup({
   }
 
   return (
-    <form onSubmit={submit} className="flex gap-2">
+    <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row">
+      <select
+        value={mode}
+        onChange={(e) => setMode(e.target.value as "email" | "name")}
+        className="h-12 rounded-lg border border-border bg-surface px-3.5 text-sm"
+        disabled={disabled}
+        aria-label="Lookup type"
+      >
+        <option value="email">Email</option>
+        <option value="name">Name</option>
+      </select>
       <Input
-        type="email"
-        placeholder="participant@email.com"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
+        type={mode === "email" ? "email" : "text"}
+        placeholder={mode === "email" ? "participant@email.com" : "Exact full name"}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
         autoFocus
         disabled={disabled}
       />

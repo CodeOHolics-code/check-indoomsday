@@ -12,7 +12,7 @@ export function ScannerClient() {
   const [result, setResult] = useState<ScanUiResult | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const submit = useCallback(async (payload: { qrToken?: string; email?: string }) => {
+  const submit = useCallback(async (payload: { qrToken?: string; email?: string; name?: string }) => {
     setBusy(true);
     try {
       const res = await fetch("/api/checkin", {
@@ -93,7 +93,7 @@ export function ScannerClient() {
   }, [router]);
 
   const onDecode = useCallback((value: string) => submit({ qrToken: value }), [submit]);
-  const onManualLookup = useCallback((email: string) => submit({ email }), [submit]);
+  const onManualLookup = useCallback((lookup: { email?: string; name?: string }) => submit(lookup), [submit]);
 
   return (
     <div className="mx-auto max-w-md space-y-4 pb-10">

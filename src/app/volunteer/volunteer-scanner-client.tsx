@@ -38,7 +38,7 @@ export function VolunteerScannerClient({ initialCounts }: { initialCounts: Check
   }, [fetchLiveCounts]);
 
   const submit = useCallback(
-    async (payload: { qrToken?: string; email?: string }) => {
+    async (payload: { qrToken?: string; email?: string; name?: string }) => {
       setBusy(true);
       try {
         const res = await fetch("/api/checkin", {
@@ -128,7 +128,7 @@ export function VolunteerScannerClient({ initialCounts }: { initialCounts: Check
   );
 
   const onDecode = useCallback((value: string) => submit({ qrToken: value }), [submit]);
-  const onManualLookup = useCallback((email: string) => submit({ email }), [submit]);
+  const onManualLookup = useCallback((lookup: { email?: string; name?: string }) => submit(lookup), [submit]);
 
   return (
     <div className="space-y-4 pb-12">
