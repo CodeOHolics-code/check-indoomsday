@@ -3,7 +3,6 @@ import { z } from "zod";
 const serverEnvSchema = z.object({
   ADMIN_EMAIL: z.string().email(),
   ADMIN_PASSWORD_HASH: z.string().min(1),
-  PARTICIPANT_PASSWORD_HASH: z.string().min(1),
   SESSION_SECRET: z.string().min(32),
   QR_SIGNING_SECRET: z.string().min(32),
   NEXT_PUBLIC_SUPABASE_URL: z.string().url(),

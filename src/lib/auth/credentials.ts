@@ -12,7 +12,3 @@ export async function verifyAdminCredentials(email: string, password: string) {
   return bcrypt.compare(password, env.ADMIN_PASSWORD_HASH);
 }
 
-export async function verifyParticipantSharedPassword(password: string) {
-  const env = getServerEnv();
-  return bcrypt.compare(password, env.PARTICIPANT_PASSWORD_HASH);
-}

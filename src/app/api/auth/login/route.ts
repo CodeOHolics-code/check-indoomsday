@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { loginSchema } from "@/lib/validation/auth";
-import { normalizeEmail, verifyAdminCredentials, verifyParticipantSharedPassword } from "@/lib/auth/credentials";
+import { normalizeEmail, verifyAdminCredentials } from "@/lib/auth/credentials";
 import { setSessionCookie } from "@/lib/auth/session";
 import { getServiceClient } from "@/lib/db/server";
 import { getServerEnv } from "@/lib/env";
@@ -42,10 +42,6 @@ export async function POST(req: NextRequest) {
     if (!validCodes.includes(normalizedEmail)) return NextResponse.json({ ok: false, error: "Invalid volunteer passcode." }, { status: 401 });
     await setSessionCookie({ role: "volunteer", volunteerId: "volunteer-scanner", email: "volunteer@doomsday.local" });
     return NextResponse.json({ ok: true, redirectTo: "/volunteer" });
-  }
-
-  if (!(await verifyParticipantSharedPassword(password))) {
-    return NextResponse.json({ ok: false, error: GENERIC_ERROR }, { status: 401 });
   }
 
   const supabase = getServiceClient();

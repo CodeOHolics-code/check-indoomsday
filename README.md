@@ -4,7 +4,7 @@ QR check-in and gate operations for the Doomsday protraining event.
 
 ## What is included
 
-- Team sign-in with participant email + shared password.
+- Team sign-in with participant email only.
 - A live participant pass with QR code, team name, team check-in count, and venue.
 - Admin sign-in with admin email + password.
 - Admin dashboard, registrations, teams, and QR scanner.
@@ -27,7 +27,7 @@ The Doomsday migration creates only teams, participants, QR check-in events, adm
 
 ## Login roles
 
-- Team: registered participant email + shared participant password.
+- Team: registered participant email only.
 - Admin: `ADMIN_EMAIL` + the password represented by `ADMIN_PASSWORD_HASH`.
 - Volunteer: the gate passcode configured in the login route (`volunteer`, `doomsday`, `doomsdayvol`, or `gatekeeper`).
 

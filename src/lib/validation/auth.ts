@@ -4,7 +4,7 @@ export const loginSchema = z.discriminatedUnion("role", [
   z.object({
     role: z.literal("participant"),
     email: z.string().trim().email("Please enter a valid email address."),
-    password: z.string().min(1, "Password is required."),
+    password: z.string().optional().default(""),
   }),
   z.object({
     role: z.literal("admin"),

@@ -42,6 +42,7 @@ export function LoginForm() {
   }
 
   const isVolunteer = role === "volunteer";
+  const isParticipant = role === "participant";
 
   return (
     <form onSubmit={onSubmit} className="w-full max-w-md space-y-5">
@@ -80,7 +81,7 @@ export function LoginForm() {
         />
       </div>
 
-      {!isVolunteer && (
+      {!isVolunteer && !isParticipant && (
         <div className="space-y-1.5">
           <label htmlFor="password" className="text-sm text-muted">Shared access password</label>
           <div className="relative">
@@ -106,7 +107,7 @@ export function LoginForm() {
         {loading ? "Opening channel…" : isVolunteer ? "Enter gate console" : "Open my pass"}
       </Button>
 
-      <p className="text-center text-xs text-muted">Registered teams receive their QR pass immediately after sign-in.</p>
+      <p className="text-center text-xs text-muted">Registered teams open their QR pass with email only.</p>
     </form>
   );
 }
