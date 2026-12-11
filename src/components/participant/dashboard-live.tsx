@@ -51,11 +51,11 @@ export function ParticipantDashboardLive({ initialData }: { initialData: Partici
       </div>
 
       <div className="space-y-4">
-        <Card className="overflow-hidden border-gold/30 bg-gradient-to-br from-surface to-[#1c1718]">
+        <Card className="overflow-hidden border-gold/30 bg-gradient-to-br from-surface to-[#111d18]">
           <CardBody className="relative py-7 text-center">
             <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent" />
             <p className="mono text-[10px] tracking-[0.3em] text-gold">{EVENT_NAME} · ENTRY PASS</p>
-            <div className="mx-auto mt-5 w-fit rounded-3xl bg-white p-4 shadow-[0_0_45px_rgba(255,98,56,0.16)]">
+            <div className="mx-auto mt-5 w-fit rounded-3xl bg-white p-4 shadow-[0_0_45px_rgba(67,242,124,0.16)]">
               {data.qrToken ? <QrCodeCanvas value={data.qrToken} /> : <div className="h-[240px] w-[240px] animate-pulse rounded-lg bg-gray-200" />}
             </div>
             <Badge tone={isCheckedIn ? "success" : "info"} className="mt-5">
