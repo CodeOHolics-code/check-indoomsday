@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --background: #08090b;
+  --surface: #101319;
+  --surface-raised: #171d25;
+  --border: #2c3540;
+  --foreground: #f6f7f4;
+  --muted: #8d9aa7;
+
+  --gold: #ff6238;
+  --gold-bright: #ffb347;
+  --gold-dim: #a93024;
+  --gold-text: #1d0d08;
+
+  --success: #22c55e;
+  --success-bg: #0f2418;
+  --warning: #f97316;
+  --warning-bg: #2a1608;
+  --error: #ef4444;
+  --error-bg: #2a0f10;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-dim: var(--gold-dim);
+  --color-gold-text: var(--gold-text);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --font-sans: "Arial", "Helvetica Neue", sans-serif;
+  --font-mono: "Courier New", monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(255, 98, 56, 0.15), transparent 28rem),
+    radial-gradient(circle at 88% 18%, rgba(255, 179, 71, 0.08), transparent 24rem),
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--gold-text);
+}
+
+@keyframes doomsday-flicker {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  48% { opacity: 0.88; transform: translateY(-1px); }
+  52% { opacity: 0.96; transform: translateY(1px); }
+}
+
+@keyframes doomsday-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 98, 56, 0.28); }
+  50% { box-shadow: 0 0 0 12px rgba(255, 98, 56, 0); }
+}
+
+@keyframes doomsday-scan {
+  0% { transform: translateY(-120%); opacity: 0; }
+  20%, 80% { opacity: 1; }
+  100% { transform: translateY(520%); opacity: 0; }
+}
+
+.doomsday-flicker { animation: doomsday-flicker 7s ease-in-out infinite; }
+.doomsday-pulse { animation: doomsday-pulse 2.8s ease-out infinite; }
+.scan-line { animation: doomsday-scan 2.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Prevent iOS Safari from auto-zooming on input focus (inputs already h-11/h-12,
+   this just guarantees the computed font-size is >= 16px on every device). */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+@media (min-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: inherit;
+  }
+}
