@@ -9,6 +9,9 @@ export function normalizeEmail(email: string) {
 export async function verifyAdminCredentials(email: string, password: string) {
   const env = getServerEnv();
   if (normalizeEmail(email) !== normalizeEmail(env.ADMIN_EMAIL)) return false;
-  return bcrypt.compare(password, env.ADMIN_PASSWORD_HASH);
+  // .env files use escaped `$` characters for Next.js expansion. Vercel's
+  // dashboard import may preserve the backslashes, so accept either format.
+  const passwordHash = env.ADMIN_PASSWORD_HASH.replaceAll("\\$", "$");
+  return bcrypt.compare(password, passwordHash);
 }
 
